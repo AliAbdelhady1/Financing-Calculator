@@ -1,0 +1,203 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة التمويل</title>
+<meta name="claude:search" content="حاسبة التمويل للبنوك والشركات، بصفحة رئيسية لاختيار طريقة الحساب: قسط ثابت وقسط متناقص مع دفعة أولى وأخيرة وتأمين ورسوم إدارية، وتعرض القسط الشهري والإجمالي ومعدل APR. Car finance installment calculator, flat and reducing balance, plus salary deduction and dealer subsidy (F&I price) calculators.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f0;--card:#fdfcfa;--ink:#2f3a3a;--mut:#6b7573;--line:#e4e2db;--acc:#2f8f7f;--acc2:#2f8f7f;--on:#fff;--soft:#e9eeea;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#181c1c;--card:#202626;--ink:#dfe4e1;--mut:#9ba6a3;--line:#323a39;--acc:#79c4b5;--acc2:#79c4b5;--on:#152020;--soft:#293231;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#181c1c;--card:#202626;--ink:#dfe4e1;--mut:#9ba6a3;--line:#323a39;--acc:#79c4b5;--acc2:#79c4b5;--on:#152020;--soft:#293231;color-scheme:dark}
+*{box-sizing:border-box}[hidden],.off{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.6}
+main{max-width:560px;margin:auto;padding:16px}h1{font-size:1.45rem;margin:4px 0 14px}p{font-size:.82rem;color:var(--mut)}
+a{color:var(--acc)}h1 a{display:inline-block;text-decoration:none;font-size:.95rem;background:var(--soft);padding:6px 16px;border-radius:99px}h1 a::before{content:"→ "}
+section,#calc{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button{font:600 1rem "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+nav{display:flex;gap:8px}nav button{flex:1}
+.hero{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0;text-align:center}.hero b{display:block;font-size:2.6rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.box:empty{display:none}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}label{font-size:.85rem;color:var(--mut)}
+input,select{width:100%;margin-top:4px;font:500 1.05rem "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}dl div:last-child{border:0}dd{margin:0;font-weight:700}
+#err{font-weight:700}
+#home h1{font-size:1.7rem;margin-top:20px}#home:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}#home>h1,#home>p,#home>[href="#client"]{grid-column:1/-1;margin:0}
+.pick{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--mut);text-decoration:none;font-size:.85rem;transition:transform .2s,border-color .2s}
+.pick:hover{transform:translateY(-3px);border-color:var(--acc)}.pick b{display:block;font-size:1.2rem;color:var(--ink)}
+.pick::before{display:inline-block;font-size:1.5rem;background:var(--soft);border-radius:14px;padding:4px 12px;margin-bottom:10px}
+[href="#client"]::before{content:"👤"}[href="#fixed"]::before{content:"📊"}[href="#reducing"]::before{content:"📉"}[href="#salary"]::before{content:"💰"}[href="#support"]::before{content:"🏷️"}
+.pick[href="#client"]{background:var(--soft);border-color:var(--acc)}.pick::before{filter:grayscale(1);opacity:.75}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.steps button{font-size:.8rem;padding:8px 2px}
+.bar{display:flex;gap:10px;margin-bottom:12px}.bar button{flex:1}
+.pick[href="#fixed"]{--c:#3d7ea6}.pick[href="#reducing"]{--c:#6c6fb5}.pick[href="#salary"]{--c:#b7813a}.pick[href="#support"]{--c:#b5647a}.pick[href="#client"]{--c:#2f8f7f}
+.pick{border-top:4px solid var(--c)}.pick::before{filter:none!important;opacity:1!important;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.pick:hover,.pick:active{background:color-mix(in srgb,var(--c) 12%,var(--card))!important;border-color:var(--c)!important;box-shadow:0 8px 20px color-mix(in srgb,var(--c) 22%,transparent)}
+button:not(:disabled):hover{border-color:var(--acc);box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 25%,transparent)}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent);outline:0}
+.hero{background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:var(--acc)}
+</style></head><body><main>
+<section id="home">
+<h1>حاسبة التمويل للبنوك والشركات</h1>
+<p>اختر الحاسبة اللي تبيها</p>
+<a class="pick" href="#client"><b>حساب العميل</b>استقطاعه وقسطه في خطوة واحدة</a>
+<a class="pick" href="#fixed"><b>ثابتة</b>جميع الجهات</a>
+<a class="pick" href="#reducing"><b>متناقصة</b>مصرف الراجحي فقط</a>
+<a class="pick" href="#salary"><b>استقطاع الراتب</b>القسط المتاح للعميل</a>
+<a class="pick" href="#support"><b>حاسبة الدعم</b>فاتورة البنك وصافي الموزع</a>
+<p style="text-align:center;font-size:1rem"><bdi>Ali Abdelhady</bdi></p>
+</section>
+<section id="sal" hidden>
+<h1><a href="#home">الرئيسية</a></h1>
+<div class="hero">القسط المتاح شهريًا<b id="avail">–</b><span>ريال</span></div>
+<div id="note" role="alert" style="font-weight:800;margin-bottom:12px"></div>
+<div class="box f">
+<label style="grid-column:1/-1;color:var(--ink);font-size:1rem"><input id="ret" type="checkbox" style="width:auto;margin-inline-end:8px">العميل متقاعد</label>
+<label>راتب العميل<input id="salv" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>نوع الالتزام<select id="type"><option value="none">بدون التزام</option><option value="pers">التزام شخصي</option><option value="mort">عقاري أو عقاري وشخصي</option></select></label>
+<label>جهة الرفع<select id="dest"><option value="bank">بنك</option><option value="co">شركة تمويل</option></select></label>
+<label id="oblL">إجمالي الالتزامات الشهرية<input id="obl" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label id="kindL">العقاري<select id="kind"><option value="sup">مدعوم</option><option value="no">غير مدعوم</option></select></label>
+<label id="supL">قيمة الدعم الشهري<input id="sup" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label>نسبة الاستقطاع<select id="pct"><option value="25">25%</option><option value="33">33%</option><option value="45">45%</option><option value="55">55%</option><option value="65">65%</option><option value="75">75%</option></select></label>
+</div>
+</section>
+<section id="subs" hidden>
+<h1><a href="#home">الرئيسية</a></h1>
+<div class="hero">إجمالي أمر الشراء (شامل الضريبة)<b id="fi">–</b><span>ريال</span></div>
+<div id="sn" role="alert" style="font-weight:800;margin-bottom:12px"></div>
+<div class="box f">
+<label>الماركة<select id="br"></select></label>
+<label>الجهة التمويلية<select id="bk"></select></label>
+<label>نسبة الدعم<select id="sr"></select></label>
+<label>اللوحات<select id="rg"></select></label>
+<label>سعر السيارة شامل الضريبة بدون دعم<input id="np" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>الدفعة الأولى (ريال)<input id="sd" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+</div>
+<div class="box"><b>فاتورة البنك</b><dl id="bo"></dl></div>
+<div class="box"><b>فاتورة الموزع</b><dl id="so"></dl></div>
+</section>
+<section id="client" hidden>
+<h1><a href="#home">الرئيسية</a></h1>
+<button id="ds" aria-pressed="false" style="width:100%;margin-bottom:12px">إضافة دعم</button>
+<div class="box f" id="dsf" hidden><label>نسبة الدعم<select id="c_sr"></select></label><label>الماركة<select id="c_br"></select></label><label>اللوحات<select id="c_rg"></select></label></div>
+<div class="box f" id="cf"></div>
+<div class="box" id="ph" hidden></div>
+<div class="hero">قسط العميل الشهري<b id="cm">–</b><span>ريال</span></div>
+<div id="cv" role="status" class="box" style="font-weight:800"></div>
+<div class="box"><dl id="co"></dl></div>
+<button id="cp" style="width:100%;margin-bottom:12px" disabled>نسخ العرض</button>
+<button id="rs" style="width:100%">مسح البيانات وبدء عميل جديد</button>
+<p>البيانات لا تُحفظ بعد قفل الصفحة. الأرقام استرشادية وليست موافقة تمويل.</p>
+</section>
+<div id="calc" hidden>
+<h1><a href="#home">الرئيسية</a></h1>
+<nav><button id="tF">ثابتة (جميع الجهات)</button><button id="tR">متناقصة (الراجحي)</button></nav>
+<div class="hero">القسط الشهري شامل التأمين<b id="m">–</b><span>ريال</span></div>
+<div id="err" role="alert"></div>
+<div class="box f" id="form"></div>
+<div class="box"><dl id="out"></dl></div>
+<p>الأرقام محاكاة استرشادية وليست عرض تمويل معتمد. تطبق شروط وأحكام البنك أو الشركة.</p>
+</div>
+</main><script>
+const F={
+F:[['price','سعر السيارة شامل الضريبة',74000],['dp','الدفعة الأولى %',0],['bal','الدفعة الأخيرة %',30],['rate','هامش الربح السنوي %',9.75],['ins','التأمين السنوي %',5],['adm','الرسوم الإدارية %',.5],['years','المدة',5,[1,2,3,4,5]],['lic','نوع الترخيص','500',[['500','خاص'],['650','تجاري']]]],
+R:[['price','سعر السيارة',108000],['dp','الدفعة الأولى %',0],['bal','الدفعة الأخيرة %',35],['rate','هامش الربح (متناقص) %',6.39],['prem','تأمين أول سنة (ريال، شامل الضريبة)',3546.27],['adm','الرسوم الإدارية %',0],['n','المدة بالشهور',60]]};
+const S={F:{},R:{}};for(const k in F)F[k].forEach(a=>S[k][a[0]]=a[2]);
+let tab='F';const $=id=>document.getElementById(id);
+function pmt(r,n,pv,fv){if(!r)return(pv-fv)/n;const q=(1+r)**n;return r*(pv*q-fv)/(q-1)}
+function solve(n,pay,pv,fv){let lo=0,hi=1;for(let i=0;i<80;i++){const r=(lo+hi)/2,q=(1+r)**-n,v=pay*(1-q)/r+fv*q;v>pv?lo=r:hi=r}return lo}
+function calc(k,s){
+ const P=s.price,dp=P*s.dp/100,bal=P*s.bal/100,fin=P-dp;
+ if(k==='F'){const n=s.years*12,prof=fin*s.rate/100*s.years,ins=P*s.ins/100*s.years,adm=fin*s.adm/100,gov=+s.lic,
+  m=(P-dp-bal+prof+ins)/n,up=dp+adm+gov;
+  return{n,m,dp,bal,fin,prof,ins,adm,gov,up,total:m*n+up+bal,apr:(1+solve(n,m,P-up,bal))**12-1}}
+ const n=s.n,adm=Math.round(Math.min(5000,fin*s.adm/100))*1.15,base=pmt(s.rate/1200,n,fin,bal),
+ rate=s.prem/1.15/P,yrs=Math.ceil(n/12);let cum=0;
+ for(let y=0;y<yrs;y++)cum+=P*.85**y*rate*1.15;
+ const ins=Math.ceil(cum*100-1e-6)/100/(yrs*12)*n,m=base+ins/n,prof=base*n+bal-fin;
+ return{n,m,dp,bal,fin,prof,ins,adm,up:dp+adm,total:fin+ins+prof+adm+dp,flat:prof/fin/n*12,apr:(1+solve(n,m,fin-adm,bal))**12-1}}
+const nf=v=>v.toLocaleString('en',{maximumFractionDigits:2}),pc=v=>(v*100).toFixed(2)+'%';
+function show(){
+ const s=S[tab],r=calc(tab,s);
+ const bad=!(s.price>0)?'دخّل سعر السيارة.':s.dp<0||s.bal<0||s.dp+s.bal>=100?'مجموع الدفعة الأولى والأخيرة لازم يكون أقل من 100%.':tab==='R'&&!(Number.isInteger(s.n)&&s.n>=1&&s.n<=60)?'المدة من 1 إلى 60 شهر.':s.rate<0||s.adm<0||s.ins<0||s.prem<0?'القيم لا يمكن أن تكون سالبة.':'';
+ $('err').textContent=bad;$('m').textContent=bad?'–':nf(r.m);
+ const rows=bad?[]:[['الدفعة الأولى',nf(r.dp)],['الدفعة الأخيرة',nf(r.bal)],['مبلغ التمويل',nf(r.fin)],['إجمالي الأرباح',nf(r.prof)],['إجمالي التأمين',nf(r.ins)],['الرسوم الإدارية',nf(r.adm)],...(r.gov?[['الرسوم الحكومية',nf(r.gov)]]:[]),['المطلوب مقدمًا',nf(r.up)],['التكلفة النهائية',nf(r.total)],...(r.flat!=null?[['ما يعادل ربح ثابت',pc(r.flat)]]:[]),['APR',pc(r.apr)]];
+ $('out').innerHTML=rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}
+function draw(){
+ $('tF').setAttribute('aria-pressed',tab==='F');$('tR').setAttribute('aria-pressed',tab==='R');
+ $('form').innerHTML=F[tab].map(([id,l,,o])=>`<label>${l}${o?`<select id="${id}">${o.map(v=>{const[a,b]=Array.isArray(v)?v:[v,v+' سنوات'];return`<option value="${a}" ${a==S[tab][id]?'selected':''}>${b}</option>`}).join('')}</select>`:`<input id="${id}" type="number" inputmode="decimal" step="any" value="${S[tab][id]}">`}</label>`).join('');
+ F[tab].forEach(([id])=>$(id).oninput=e=>{S[tab][id]=+e.target.value;show()});show()}
+$('tF').onclick=()=>{location.hash='fixed'};$('tR').onclick=()=>{location.hash='reducing'};
+function route(){const h=location.hash.slice(1),on=h==='fixed'||h==='reducing';$('client').hidden=h!=='client';$('subs').hidden=h!=='support';$('home').hidden=on||h==='salary'||h==='support'||h==='client';$('sal').hidden=h!=='salary';$('calc').hidden=!on;if(on){tab=h==='fixed'?'F':'R';draw()}scrollTo(0,0)}
+function autoPct(s,t,d,k,r){if(s>25000)return 75;if(t==='none')return d==='bank'?(r?25:33):45;if(t==='pers')return 45;if(d==='co'&&k==='sup')return 65;return s>15000?65:55}
+function sal(e){const s=+$('salv').value,t=$('type').value,d=$('dest').value,k=$('kind').value,m=t==='mort',sup=m&&k==='sup';
+$('kindL').hidden=!m;$('supL').hidden=!(sup&&d==='co');$('oblL').hidden=t==='none';
+const au=autoPct(s,t,d,k,$('ret').checked);if(!e||e.target.id!=='pct')$('pct').value=au;
+const p=+$('pct').value,o=t==='none'?0:+$('obl').value,x=sup&&d==='co'?+$('sup').value:0,bad=s<0||o<0||x<0,v=(s+x)*p/100-o;
+$('avail').textContent=!s||bad?'–':nf(Math.max(0,v));
+$('note').textContent=bad?'القيم لا يمكن أن تكون سالبة.':[s&&v<=0?'ما فيه مجال لقسط جديد: الالتزامات وصلت حد الاستقطاع أو تعدته.':'',p!==au?`النسبة معدّلة يدوي، والتلقائية ${au}%.`:''].filter(Boolean).join(' ')}
+['ret','salv','type','dest','obl','kind','sup','pct'].forEach(i=>$(i).oninput=sal);sal();
+const DIC={HYUNDAI:950,FORD:950,NISSAN:950,CHERY:950,MULTIBRAND:1500};
+function support(price,dp,reg,s,dic,flag){const inc=flag*reg,net=(price-inc)/1.15,fi=(net+dic+s*reg)/(1-s),vat=fi*.15,sub=s*(fi+reg);return{fi,vat,po:fi+reg+vat,sub,net,nvat:net*.15,inc,total:net*1.15+inc,transfer:net*1.15+inc-dp}}
+const fill=(id,l)=>$(id).innerHTML=l.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+fill('br',Object.keys(DIC).map(x=>[x,x]));$('br').value='MULTIBRAND';
+fill('bk',['SNB','ALRAJHI','ANB','RIYAD','SFL','TAJEER','BILAD','EDNB','TAYSEER','RAYA','IJARAH','ALOULA','ALJ','AJIL','OTHERS','INMA','ALJAZIRA','AHLI HOUSE'].map(x=>[x,x]));
+fill('sr',[0,3,5,6,7,8,10,11,12,13,15,19].map(x=>[x,x+'%']));
+fill('rg',[0,400,700].map(x=>[x,x]));
+function sub(){const price=+$('np').value,dp=+$('sd').value,reg=+$('rg').value,dic=DIC[$('br').value],r=support(price,dp,reg,$('sr').value/100,dic,$('bk').value==='AHLI HOUSE'?0:1);
+const bad=price<0||dp<0||dp>price?'راجع الأرقام: ما ينفع بالسالب، والدفعة الأولى ما تزيد عن السعر.':'',ok=price>0&&!bad;
+$('sn').textContent=bad;$('fi').textContent=ok?nf(r.po):'–';
+const list=a=>ok?a.map(([k,v])=>`<div><dt>${k}</dt><dd>${nf(v)}</dd></div>`).join(''):'';
+$('bo').innerHTML=list([['سعر السيارة',r.fi],['اللوحات',reg],['الإجمالي قبل الضريبة',r.fi+reg],['ضريبة 15% على السيارة',r.vat],['إجمالي أمر الشراء',r.po]]);
+$('so').innerHTML=list([['سعر السيارة',r.fi],['خصم DIC',-dic],['خصم الدعم',-r.sub],['الصافي قبل الضريبة',r.net],['ضريبة 15%',r.nvat],['اللوحات',r.inc],['الصافي قبل خصم الدفعة الأولى',r.total],['الدفعة الأولى المستلمة',-dp],['صافي التحويل للموزع',r.transfer]])}
+['br','bk','sr','rg','np','sd'].forEach(i=>$(i).oninput=sub);sub();
+const C=[['price','سعر السيارة'],['who','جهة الرفع',[['rajhi','مصرف الراجحي (متناقصة)'],['bank','بنك (ثابتة)'],['co','شركة تمويل (ثابتة)']]],['sal','الراتب'],['ret','الحالة',[['0','على رأس العمل'],['1','متقاعد']]],['type','نوع الالتزام',[['none','بدون التزام'],['pers','شخصي'],['mort','عقاري أو عقاري وشخصي']]],['obl','إجمالي الالتزامات'],['kind','العقاري',[['sup','مدعوم'],['no','غير مدعوم']]],['sup','قيمة الدعم'],['dp','الدفعة الأولى %'],['bal','الدفعة الأخيرة %'],['years','المدة (سنوات)',[1,2,3,4,5].map(v=>[v,v])],['rate','هامش الربح %'],['prem','تأمين أول سنة (ريال)'],['ins','التأمين السنوي %'],['adm','الرسوم الإدارية %'],['lic','الترخيص',[['500','خاص'],['650','تجاري']]]];
+$('cf').innerHTML=C.map(([i,l,o])=>`<label id="cl_${i}">${l}${Array.isArray(o)?`<select id="c_${i}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`:`<input id="c_${i}" ${o?'type="text"':'type="number" min="0" step="any" inputmode="decimal"'}>`}</label>`).join('');
+const V=i=>+$('c_'+i).value,set=o=>{for(const i in o)$('c_'+i).value=o[i]};
+function preset(){const w=$('c_who').value;set(w==='rajhi'?{rate:6,bal:45,adm:0}:{rate:w==='co'?7.5:5,bal:40,adm:.5,ins:4})}
+let quote;
+function client(){quote=null;$('cp').disabled=true;$('cp').textContent='نسخ العرض';const who=$('c_who').value,raj=who==='rajhi',d=who==='co'?'co':'bank',t=$('c_type').value,k=$('c_kind').value,sup=t==='mort'&&k==='sup';
+const show=(i,y)=>$('cl_'+i).hidden=!y;show('obl',t!=='none');show('kind',t==='mort');show('sup',sup&&d==='co');show('prem',raj);show('ins',!raj);show('lic',!raj);
+const s=V('sal'),o=t==='none'?0:V('obl'),x=sup&&d==='co'?V('sup'):0,base=V('price'),on=$('ds').getAttribute('aria-pressed')==='true',price=on&&base>0?support(base,0,V('rg'),V('sr')/100,DIC[$('c_br').value],1).po:base,dp=V('dp'),bal=V('bal');
+const pm=V('prem'),hint=raj&&price>0&&pm>0;$('ph').hidden=!hint;
+if(hint)$('ph').textContent=`تأمين أول سنة تقريبًا: ${pc(pm/1.15/price)} من سعر السيارة قبل ضريبة التأمين (${pc(pm/price)} شامل الضريبة).`;
+const neg=C.some(([i,,q])=>!q&&V(i)<0),ok=!neg&&s>0&&price>0&&dp+bal<100&&(!raj||V('prem')>0);
+if(!ok){$('cm').textContent='–';$('co').innerHTML='';$('cv').textContent=neg?'القيم لا يمكن أن تكون سالبة.':dp+bal>=100?'مجموع الدفعتين لازم يكون أقل من 100%.':'دخّل الراتب وسعر السيارة'+(raj?' وتأمين أول سنة.':'.');return}
+const pct=autoPct(s,t,d,k,V('ret')),avail=(s+x)*pct/100-o;
+const at=D=>calc(raj?'R':'F',{price,dp:D,bal,rate:V('rate'),adm:V('adm'),ins:V('ins'),prem:V('prem'),lic:V('lic'),years:V('years'),n:V('years')*12});
+let r=at(dp),msg;
+if(r.m<=avail+.005)msg=`القسط مناسب، وباقي ${nf(Math.max(0,avail-r.m))} ريال من المتاح.`;
+else{let lo=Math.ceil(price*dp/100),hi=Math.floor(price*(100-bal)/100-.01);
+if(lo<=hi&&at(hi/price*100).m<=avail){const over=r.m-avail;while(lo<hi){const mid=Math.floor((lo+hi)/2);at(mid/price*100).m<=avail?hi=mid:lo=mid+1}r=at(lo/price*100);
+msg=`⚠ تنبيه: القسط كان أعلى من المتاح بـ ${nf(over)} ريال. رفعنا الدفعة الأولى إلى ${nf(lo)} ريال (${nf(r.dp/price*100)}%).`}
+else{msg=`⚠ القسط أعلى من المتاح بـ ${nf(r.m-avail)} ريال، وزيادة الدفعة الأولى لحالها ما تكفي. جرّب سعر أقل أو مدة أطول.`;quote=''}}
+$('cm').textContent=nf(r.m);$('cv').textContent=msg;
+if(quote!=='')quote=`الدفعة الأولى: ${nf(r.dp)} ريال\nالدفعة الأخيرة: ${nf(r.bal)} ريال\nالقسط الشهري: ${nf(r.m)} ريال (شامل مبلغ التأمين الشامل)\nمدة التمويل: ${r.n} شهر\n\nهذي الحسبة تقريبية ومعرضة للزيادة أو النقص من جهة التمويل.`;
+$('cp').disabled=!quote;
+$('co').innerHTML=[...(on?[['سعر السيارة بعد الدعم (أمر الشراء)',nf(price)]]:[]),['نسبة الاستقطاع',pct+'%'],['القسط المتاح',nf(Math.max(0,avail))],['الدفعة الأولى',nf(r.dp)],['المطلوب مقدمًا',nf(r.up)],['الدفعة الأخيرة',nf(r.bal)],['التكلفة النهائية',nf(r.total)],['APR',pc(r.apr)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
+$('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(quote)}catch(e){const t=document.createElement('textarea');t.value=quote;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}$('cp').textContent=ok?'تم النسخ':'النسخ ما يشتغل على هذا الجهاز'};
+fill('c_sr',[0,3,5,6,7,8,10,11,12,13,15,19].map(x=>[x,x+'%']));fill('c_br',Object.keys(DIC).map(x=>[x,x]));fill('c_rg',[0,400,700].map(x=>[x,x]));
+set({sr:0,br:'MULTIBRAND',rg:0});['sr','br','rg'].forEach(i=>$('c_'+i).oninput=client);
+$('ds').onclick=()=>{const v=$('ds').getAttribute('aria-pressed')!=='true';$('ds').setAttribute('aria-pressed',v);$('dsf').hidden=!v;client()};
+$('rs').onclick=()=>{set({price:'',sal:'',prem:'',obl:'',sup:'',who:'rajhi',ret:'0',type:'none',kind:'sup',lic:'500',years:5,dp:0,sr:0,br:'MULTIBRAND',rg:0});preset();$('ds').setAttribute('aria-pressed',false);$('dsf').hidden=true;client();scrollTo(0,0)};
+set({years:5,dp:0});preset();C.forEach(([i])=>$('c_'+i).oninput=()=>{if(i==='who')preset();client()});client();
+const SEC=$('client'),STEPS=['السيارة','العميل','التمويل','النتيجة'];let step=0;
+SEC.querySelector('h1').insertAdjacentHTML('afterend','<div class="steps">'+STEPS.map((t,i)=>`<button data-i="${i}">${i+1}. ${t}</button>`).join('')+'</div>');
+SEC.lastElementChild.insertAdjacentHTML('beforebegin','<div class="bar"><button id="bk0">السابق</button><button id="nx" class="main">التالي</button></div>');
+const groups=[['#ds','#dsf','#cl_price'],['#cl_who','#cl_sal','#cl_ret','#cl_type','#cl_obl','#cl_kind','#cl_sup'],['#cl_dp','#cl_bal','#cl_years','#cl_rate','#cl_prem','#cl_ins','#cl_adm','#cl_lic','#ph'],['.hero','#cv','#coBox','#cp','#rs']];
+$('co').parentElement.id='coBox';
+const valid=i=>i===0?V('price')>0:i===1?V('sal')>0:i===2?($('c_who').value!=='rajhi'||V('prem')>0)&&V('dp')+V('bal')<100:true;
+const reach=i=>[0,1,2].slice(0,i).every(valid);
+function paint(){groups.forEach((g,i)=>g.forEach(q=>SEC.querySelector(q).classList.toggle('off',i!==step)));$('cf').classList.toggle('off',step===3);
+SEC.querySelectorAll('.steps button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===step);b.disabled=!reach(i)});
+$('bk0').disabled=step===0;$('nx').hidden=step===3;$('nx').disabled=!valid(step);$('ds').textContent=$('ds').getAttribute('aria-pressed')==='true'?'✓ الدعم مفعّل':'إضافة دعم'}
+function go(i){step=i;paint();scrollTo(0,0);const f=[...SEC.querySelectorAll('#cf label:not(.off):not([hidden]) input')].find(e=>!e.value);if(f)f.focus()}
+SEC.querySelectorAll('.steps button').forEach((b,i)=>b.onclick=()=>go(i));
+$('nx').onclick=()=>go(step+1);$('bk0').onclick=()=>go(step-1);
+SEC.addEventListener('input',paint);$('ds').addEventListener('click',paint);$('rs').addEventListener('click',()=>go(0));
+SEC.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input,select'))return;e.preventDefault();const l=[...SEC.querySelectorAll('#cf label:not(.off):not([hidden]) :is(input,select)')],n=l[l.indexOf(e.target)+1];n?n.focus():valid(step)&&step<3&&go(step+1)});
+paint();
+onhashchange=route;route();
+</script></body></html>
